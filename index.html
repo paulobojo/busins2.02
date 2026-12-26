@@ -194,18 +194,252 @@ button{font:inherit; color:inherit; border:0; background:none; padding:0; cursor
 .sjmWarn{margin:14px 22px; padding:12px 14px; background:#FCEBC9; color:#6B3B00; font-size:13.5px; line-height:1.45;}
 .sjmWarn b{color:#6B3B00;}
 .opt.sjm .tt{color:var(--sub);}
+.pSegWrap{padding:18px 0 4px;}
+.top{padding:26px 22px 4px !important; flex-direction:column; align-items:stretch !important; gap:18px;}
+.top .logo{align-self:flex-start;}
+.top .tabs{align-self:stretch; width:auto;}
+.top .tabs{margin:0; padding:4px;}
+.top .tabThumb{top:4px; bottom:4px; left:4px; width:calc((100% - 8px)/2);}
+.top .tab{padding:11px 6px; font-size:14px; white-space:nowrap;}
+.logo{font-size:24px !important;}
+/* medium weights */
+.route .v{font-weight:500 !important;}
+.nxTime{font-weight:500 !important;}
+/* ===== polish: menos vermelho, mais ar, linhas compactas ===== */
+:root{--rule:#D2D2CF;}
+.sec{padding:30px 22px 10px !important;}
+.sec .ttl{font-size:20px !important; letter-spacing:-.015em;}
+.sec .m{color:var(--sub) !important; font-weight:500 !important;}
+.note b{color:var(--ink) !important;}
+.bestK{color:var(--acc) !important;}
+.row:not(.on){padding:12px 22px !important; align-items:center !important;}
+.row:not(.on) .name{font-size:17px !important; line-height:1.25 !important;}
+.row:not(.on) .via{display:none !important;}
+.row:not(.on) .name br{display:none;}
+.row:not(.on) .n{align-self:center !important;}
+/* ===== grelha de horas ===== */
+.grid{border-top:0 !important; gap:8px; padding:0 16px; margin-top:14px !important;}
+.t{border:0 !important; border-radius:12px; padding:14px 0 !important; font-size:19px; background:rgba(255,255,255,.55);}
+.t:active{background:var(--soft) !important;}
+.t.past{background:transparent !important; color:#A8A8A5 !important;}
+.t.nx{background:var(--acc) !important; color:#fff !important; font-weight:600 !important;}
+.t.nx::after{display:none !important;}
+.pastBtn2{display:block; margin:14px 22px 0; font-size:13px; font-weight:600; color:var(--ink); border:1px solid var(--ink); border-radius:20px; padding:7px 14px;}
+.xf{color:var(--sub); white-space:nowrap;}
+#pNote details summary{cursor:pointer; list-style:none; font-weight:600; color:var(--ink);}
+#pNote details summary::-webkit-details-marker{display:none;}
+#pNote .ndet{margin-top:8px;}
+#pNote .ndet b:first-child{display:none;}
+.seg{padding:3px !important;}
+.seg .segThumb{top:3px !important; bottom:3px !important; left:3px !important; width:calc((100% - 6px)/3) !important;}
+.seg .segBtn{min-height:36px !important; padding:7px 4px !important; font-size:13px !important;}
+.seg .segBtn .td{font-size:8.5px !important;}
+.pSegWrap{padding:14px 0 0 !important;}
+/* ===== barra de separadores no fundo ===== */
+.top{padding:26px 22px 0 !important;}
+body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 100px) !important;}
+.tabbar{position:fixed; left:0; right:0; bottom:0; z-index:15; display:flex; justify-content:center; gap:0;
+  background:rgba(236,236,234,.88); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px);
+  border-top:1px solid var(--rule); padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 8px);}
+.tabbar .tab{flex:0 1 160px; display:flex; flex-direction:column; align-items:center; gap:4px; padding:4px 0; color:#9A9A97; font-size:11.5px; font-weight:600; text-align:center; background:none; border:0;}
+.tabbar .tab svg{width:26px; height:26px;}
+.tabbar .tab.active{color:var(--ink);}
+.tabbar .tab:active{opacity:.6;}
+/* barra em pílula preta */
+.tabbar{left:50% !important; right:auto !important; transform:translateX(-50%); width:calc(100% - 44px); max-width:420px;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 12px) !important; padding:5px !important; gap:0 !important;
+  background:var(--ink) !important; border:0 !important; border-radius:40px !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important; box-shadow:0 8px 24px rgba(0,0,0,.18);}
+.tabbar .tab{flex:1 1 0 !important; flex-direction:row !important; justify-content:center; gap:8px !important;
+  padding:11px 6px !important; border-radius:40px; color:#fff !important; font-size:14px !important; font-weight:500 !important; transition:background .25s, color .25s;}
+.tabbar .tab svg{width:20px !important; height:20px !important;}
+.tabbar .tab.active{background:#F4F4F2; color:var(--ink) !important; font-weight:600 !important;}
+body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px) !important;}
+/* barra de ponta a ponta, fundo preto */
+.tabbar{left:0 !important; right:0 !important; transform:none !important; width:auto !important; max-width:none !important;
+  bottom:0 !important; border-radius:22px 22px 0 0 !important; box-shadow:0 -6px 20px rgba(0,0,0,.12) !important;
+  padding:8px 22px calc(env(safe-area-inset-bottom,0px) + 8px) !important; gap:8px !important;}
+.tabbar .tab{flex:0 1 180px !important; flex-direction:column !important; gap:3px !important; padding:8px 6px !important; border-radius:16px !important; font-size:12px !important;}
+.tabbar .tab svg{width:22px !important; height:22px !important;}
+body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 100px) !important;}
+/* barra sem cantos, selecionado até às bordas */
+.tabbar{border-radius:0 !important; padding:0 !important; gap:0 !important; box-shadow:0 -4px 16px rgba(0,0,0,.10) !important;}
+.tabbar .tab{flex:1 1 50% !important; max-width:none !important; border-radius:0 !important;
+  padding:10px 6px calc(env(safe-area-inset-bottom,0px) + 10px) !important;}
+body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px) !important;}
+.wrap{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px) !important;}
+body{padding-bottom:0 !important;}
+html,body{height:auto !important;}
+/* contorno preto à volta do selecionado */
+.tabbar{padding:6px 6px calc(env(safe-area-inset-bottom,0px) + 6px) !important; gap:6px !important;}
+.tabbar .tab{border-radius:0 !important; padding:9px 6px !important;}
+/* ===== raio único de 12px + barra mais leve ===== */
+:root{--r:12px;}
+.seg{border-radius:calc(var(--r) + 3px) !important;}
+.seg .segThumb{border-radius:var(--r) !important;}
+.inv{border-radius:var(--r) !important;}
+.t{border-radius:var(--r) !important;}
+.nxIn, .inPill{border-radius:var(--r) !important;}
+.chip, .nxLine{border-radius:6px !important;}
+.tight{border-radius:8px !important;}
+.close{border-radius:var(--r) !important;}
+.tabbar{padding:5px 6px calc(env(safe-area-inset-bottom,0px) + 5px) !important; gap:6px !important;}
+.tabbar .tab{border-radius:var(--r) !important; padding:7px 6px !important; gap:2px !important; font-size:11.5px !important; color:rgba(255,255,255,.6) !important;}
+.tabbar .tab svg{width:20px !important; height:20px !important;}
+.tabbar .tab.active{color:var(--ink) !important;}
+.wrap{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 86px) !important;}
+/* ===== barra flutuante igual à dos dias ===== */
+.tabbar{left:22px !important; right:22px !important; transform:none !important; width:auto !important; max-width:476px !important; margin:0 auto;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 10px) !important; padding:3px !important; gap:0 !important;
+  border-radius:calc(var(--r) + 3px) !important; box-shadow:0 8px 24px rgba(0,0,0,.18) !important;}
+.tabbar .tab{flex-direction:row !important; gap:7px !important; padding:10px 6px !important; border-radius:var(--r) !important; font-size:13px !important;}
+.tabbar .tab svg{width:18px !important; height:18px !important;}
+.wrap{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 90px) !important;}
+/* barra translúcida com desfocagem */
+.tabbar{background:rgba(17,17,17,.92) !important; -webkit-backdrop-filter:saturate(180%) blur(20px) !important; backdrop-filter:saturate(180%) blur(20px) !important; border:1px solid rgba(255,255,255,.08) !important;}
+/* barra mais alta, ícone por cima */
+.tabbar .tab{flex-direction:column !important; gap:4px !important; padding:10px 6px 9px !important; font-size:12px !important;}
+.tabbar .tab svg{width:22px !important; height:22px !important;}
+.wrap{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px) !important;}
+/* ===== afinações ===== */
+.grid{padding:0 22px !important;}
+.t.past{padding:6px 0 !important; font-size:15px !important;}
+.nxLine{display:table !important; margin:0 0 8px !important;}
+#viewLinhas .hint{display:none !important;}
+#sheet{border-radius:22px 22px 0 0 !important; padding-top:10px !important;}
+#sheet .handle{width:38px; height:5px; border-radius:3px; background:var(--faint); margin:0 auto 14px;}
+.close{background:var(--soft) !important; color:var(--ink) !important; border-radius:var(--r) !important;}
+.sTop .k{color:var(--sub) !important;}
+.sBig{font-weight:500 !important;}
+.stop.end .nm, .stop.end .tm{color:var(--ink) !important; font-weight:600 !important;}
+.stop.end .n{color:var(--acc) !important;}
+.logo{font-size:34px !important; letter-spacing:-.035em !important;}
+.top{padding:28px 22px 2px !important;}
+/* ===== barra clara, estilo iOS ===== */
+.tabbar{background:rgba(250,250,248,.86) !important; -webkit-backdrop-filter:saturate(180%) blur(20px) !important; backdrop-filter:saturate(180%) blur(20px) !important;
+  border:1px solid rgba(0,0,0,.06) !important; box-shadow:0 6px 24px rgba(0,0,0,.10) !important;}
+.tabbar .tab{color:#9A9A97 !important; background:transparent !important;}
+.tabbar .tab.active{background:transparent !important; color:var(--ink) !important; font-weight:700 !important;}
+/* barra clara de ponta a ponta */
+.tabbar{left:0 !important; right:0 !important; max-width:none !important; margin:0 !important; bottom:0 !important;
+  border-radius:0 !important; border:0 !important; border-top:1px solid rgba(0,0,0,.08) !important; box-shadow:none !important;
+  padding:6px 22px calc(env(safe-area-inset-bottom,0px) + 6px) !important;}
+.tabbar .tab{flex:0 1 180px !important;}
+.tabbar{justify-content:space-around !important;}
+.wrap{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 90px) !important;}
+/* barra mais evidente */
+.tabbar{background:rgba(255,255,255,.96) !important; border-top:1px solid rgba(0,0,0,.14) !important; box-shadow:0 -4px 16px rgba(0,0,0,.06) !important; padding-top:0 !important;}
+.tabbar .tab{position:relative; color:#6E6E6B !important; padding-top:12px !important;}
+.tabbar .tab svg{width:24px !important; height:24px !important;}
+.tabbar .tab.active{color:var(--ink) !important;}
+.tabbar .tab.active::before{content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:36px; height:3px; border-radius:0 0 3px 3px; background:var(--ink);}
+.tabbar .tab.active{color:var(--acc) !important;}
+.tabbar .tab.active::before{background:var(--acc) !important;}
+/* ===== versão: botão no topo ===== */
+.top .tabbar{position:static !important; transform:none !important; left:auto !important; right:auto !important; bottom:auto !important;
+  width:auto !important; max-width:none !important; margin:0 !important; display:flex !important; gap:0 !important;
+  background:var(--ink) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  border:0 !important; box-shadow:none !important; border-radius:calc(var(--r) + 3px) !important; padding:3px !important;}
+.top .tabbar .tab{flex:1 1 0 !important; max-width:none !important; flex-direction:row !important; gap:8px !important;
+  padding:11px 6px !important; border-radius:var(--r) !important; color:rgba(255,255,255,.75) !important; font-size:14px !important; font-weight:500 !important;}
+.top .tabbar .tab svg{width:18px !important; height:18px !important;}
+.top .tabbar .tab.active{background:#F4F4F2 !important; color:var(--ink) !important; font-weight:600 !important;}
+.top .tabbar .tab.active::before{display:none !important;}
+.wrap{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px) !important;}
+/* ===== aliviar ===== */
+.secLinhas{padding:22px 22px 8px !important; justify-content:flex-start !important;}
+.secLinhas .m{margin-left:0 !important;}
+.nxRoute{margin-top:14px !important;}
+.nxLine{margin:0 !important;}
+.inv{background:transparent !important; color:var(--ink) !important; box-shadow:inset 0 0 0 1.5px var(--ink) !important;}
+.inv:active{background:var(--soft) !important;}
+/* ===== inverter redondo ===== */
+.inv{width:46px !important; height:46px !important; padding:0 !important; border-radius:50% !important; justify-content:center !important; gap:0 !important;
+  background:#E0E0DD !important; color:var(--ink) !important; box-shadow:none !important; flex:0 0 auto !important; align-self:center !important; font-size:0 !important;}
+.inv svg{width:20px !important; height:20px !important;}
+.inv:active{background:#D2D2CF !important;}
+.holBanner{margin:16px 22px 0; padding:12px 14px; background:#FCEBC9; color:#6B3B00; font-size:13.5px; line-height:1.45; border-radius:var(--r);}
+.holBanner b{color:#6B3B00;}
+.altLine{flex-basis:100%; margin-top:4px; font-size:12.5px; color:#6B3B00;}
+/* "daqui a…" só texto */
+.nxTop{align-items:baseline !important;}
+.nxIn{background:transparent !important; color:var(--acc) !important; padding:0 !important; border:0 !important; border-radius:0 !important;
+  font-size:19px !important; font-weight:600 !important; white-space:nowrap;}
+.inLine{margin-top:8px; font-size:19px; font-weight:600; color:var(--acc);}
+.inRed{color:var(--acc); font-weight:600;}
+.bestArr{margin-top:10px !important;}
+/* percurso com horas */
+.strip{margin-top:8px; font-size:13px; color:var(--sub); line-height:1.5; display:flex; flex-wrap:wrap; gap:0 6px; align-items:baseline;}
+.strip b{color:var(--ink); font-weight:600;}
+.strip i{font-style:normal; color:var(--faint);}
+.pts{position:relative; margin-top:14px; padding-left:2px;}
+.pts::before{content:""; position:absolute; left:6px; top:12px; bottom:12px; width:2px; background:var(--rule);}
+.pt{position:relative; display:flex; align-items:center; gap:12px; padding:5px 0;}
+.pd{width:12px; height:12px; border-radius:50%; background:var(--bg); border:2px solid var(--ink); flex:0 0 auto; z-index:1;}
+.pt.z .pd{background:var(--ink);}
+.pt.m .pd{width:10px; height:10px; margin:0 1px; border-color:var(--sub);}
+.pn{flex:1; font-size:16px;}
+.pt.m .pn{color:var(--sub); font-size:15px;}
+.pv{font-size:16px; font-weight:600;}
+.pv small{font-size:11px; font-weight:500; color:var(--sub);}
+.pt.m .pv{font-size:14px;}
+.xf b{color:var(--ink); font-weight:600;}
+.legs{flex-wrap:wrap; row-gap:6px;}
+.xf{flex-basis:100%;}
+.xfw{flex-basis:100%; color:var(--sub); font-size:13px;}
+.legs .tight{margin-left:0 !important;}
+.from{color:var(--ink);}
+.nxRoute{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.nxRoute .nxLine{display:inline-block !important;}
+.nxRoute .from{font-size:16px;}
+.chain{flex-basis:100%; color:var(--ink); line-height:1.9;}
+.chain .chip{vertical-align:1px;}
+.inLine{font-size:15px !important;}
+.best .legs{margin-top:12px !important;}
+.opt .tt .ttFrom{font-size:15px !important; color:var(--sub) !important; margin:0 0 0 6px !important; letter-spacing:0; font-weight:500;}
+.sjmDet summary{list-style:none; cursor:pointer;}
+.sjmDet summary::-webkit-details-marker{display:none;}
+.sjmDet .ver{color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:3px;}
+.sjmDet[open] .ver{display:none;}
+.xf .tight{margin-left:4px;}
+.opt .tt{font-weight:600 !important; font-size:30px !important; letter-spacing:-.02em !important;}
+/* números de linha com contorno */
+.chip, .nxLine{background:transparent !important; color:var(--ink) !important; box-shadow:inset 0 0 0 1.5px var(--ink); font-weight:700 !important;}
+.opt.pastOpt .tt, .opt.pastOpt .ttFrom, .opt.pastOpt .legs, .opt.pastOpt .legs *{color:#A8A8A5 !important;}
+.opt.pastOpt .chip{box-shadow:inset 0 0 0 1.5px #BDBDBA !important;}
+.opt.pastOpt .tight, .opt.pastOpt .altLine{display:none !important;}
+.nxOne{font-size:16px !important;}
+.nxOne .nxLine{display:inline-block !important; margin:0 6px 0 0 !important; vertical-align:1px;}
+.nxOne .inRed{white-space:nowrap;}
+.nw{white-space:nowrap;}
+.nxOne .chip{margin-right:6px; vertical-align:1px;}
+.opt.bestOpt{position:relative;}
+.bestTag{flex-basis:100%; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--acc); margin-bottom:4px;}
+.opt.bestOpt{flex-wrap:wrap;}
+#pList .pastBtn2{margin:14px 22px;}
+.pastRow{display:block; width:100%; text-align:center; padding:14px 22px; font-size:14px; font-weight:500; color:var(--sub); border-bottom:1px solid var(--rule);}
+.pastRow:active{background:var(--soft);}
+.pastRow .chev{display:inline-block; margin-left:4px; font-size:15px; transform:translateY(-2px);}
+.pastRow .chev.up{transform:rotate(180deg) translateY(-2px);}
+/* números das linhas a laranja */
+.row .n{color:var(--acc) !important; font-weight:400;}
+.row.on .n{font-weight:700 !important;}
+.nxLine{background:var(--acc) !important; color:var(--bg) !important; box-shadow:none !important;}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <div class="logo">Bus<b>Ins</b></div>
+    <nav class="tabbar" id="tabs">
+  <button class="tab active" data-v="linhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M7 18v2M17 18v2"/><circle cx="8" cy="14.5" r=".7" fill="currentColor"/><circle cx="16" cy="14.5" r=".7" fill="currentColor"/></svg><span>Linhas</span></button>
+  <button class="tab" data-v="porto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg><span>Como chegar</span></button>
+</nav>
   </div>
 
-  <div class="tabs" id="tabs"><div class="tabThumb" id="tabThumb"></div><button class="tab active" data-v="linhas">Linhas</button><button class="tab" data-v="porto">Como chegar</button></div>
 
   <div class="view" id="viewLinhas">
-  <div class="sec" style="padding-top:30px"><div class="ttl">Linhas</div><div class="m">Toca para escolher</div></div>
+  <div class="sec secLinhas"><div class="m">Toca numa linha para a escolher</div></div>
   <div class="rule"></div>
   <div id="lines"></div>
 
@@ -220,13 +454,14 @@ button{font:inherit; color:inherit; border:0; background:none; padding:0; cursor
   </div>
 
   <div class="view" id="viewPorto" hidden>
-    <div class="sec" style="padding-top:30px"><div class="ttl">Mais rápido agora</div><div class="m" id="pDay"></div></div>
+    <div class="sec" style="padding-top:30px"><div class="ttl" id="pTtl">Mais rápido agora</div><div class="m" id="pDay"></div></div>
     <div class="rule"></div>
     <div id="pDirBox"></div>
     <div id="pPer"></div>
+    <div class="pSegWrap"><div class="seg" id="pSeg"><div class="segThumb" id="pThumb"></div></div></div>
     <div id="pSjmTop"></div>
     <div id="pBest"></div>
-    <div id="pOtherHead"><div class="sec"><div class="ttl">Outras opções</div><div class="m" id="pCount"></div></div>
+    <div id="pOtherHead"><div class="sec"><div class="ttl">Todas as opções</div><div class="m" id="pCount"></div></div>
     <div class="rule"></div></div>
     <div id="pList"></div>
     <div id="pSjmBottom"></div>
@@ -234,8 +469,10 @@ button{font:inherit; color:inherit; border:0; background:none; padding:0; cursor
   </div>
 </div>
 
+
 <div id="ov">
   <div id="sheet">
+    <div class="handle"></div>
     <div class="sTop"><div class="k" id="sK">Partida</div><button class="close" id="close">Fechar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="sBig num" id="sT"></div>
     <div class="sSub" id="sS"></div>
@@ -244,14 +481,28 @@ button{font:inherit; color:inherit; border:0; background:none; padding:0; cursor
 </div>
 
 <script>
-const DATA = {"1215": {"title": "1215", "short": "Vale de Cambra ↔ SJ Madeira", "name": "Vale de Cambra ↔ S. João da Madeira", "tagline": "", "note": "Alguns horários de dias úteis aplicam-se apenas em período escolar.", "dirs": {"ida": {"label": "Vale de Cambra → S. João da Madeira", "stops": ["Vale de Cambra (CCT)", "Arrifaninha", "Farmácia", "Av. da Liberdade (Ponte)", "S. João da Madeira (CCT)"], "trips": {"du": [["06:30", "06:35", "06:41", "06:45", "06:48"], ["07:00", "07:05", "07:11", "07:15", "07:18"], ["07:30", "07:35", "07:41", "07:45", "07:48"], ["08:00", "08:05", "08:11", "08:15", "08:18"], ["09:00", "09:05", "09:11", "09:15", "09:18"], ["10:00", "10:05", "10:11", "10:15", "10:18"], ["12:30", "12:35", "12:41", "12:45", "12:48"], ["14:00", "14:05", "14:11", "14:15", "14:18"], ["15:00", "15:05", "15:11", "15:15", "15:18"], ["16:00", "16:05", "16:11", "16:15", "16:18"], ["16:30", "16:35", "16:41", "16:45", "16:48"], ["17:00", "17:05", "17:11", "17:16", "17:22"], ["18:00", "18:05", "18:11", "18:16", "18:22"], ["19:00", "19:05", "19:11", "19:16", "19:22"]], "sab": [["08:30", "08:35", "08:41", "08:45", "08:48"], ["12:00", "12:05", "12:11", "12:15", "12:18"], ["16:50", "16:55", "17:01", "17:05", "17:08"]], "dom": [["10:30", "10:35", "10:41", "10:45", "10:48"], ["17:30", "17:35", "17:41", "17:45", "17:48"]]}}, "volta": {"label": "S. João da Madeira → Vale de Cambra", "stops": ["S. João da Madeira (CCT)", "Av. da Liberdade (Ponte)", "Farmácia", "Arrifaninha", "Vale de Cambra (CCT)"], "trips": {"du": [["06:30", "06:33", "06:37", "06:43", "06:48"], ["07:15", "07:18", "07:22", "07:28", "08:05"], ["07:30", "07:33", "07:37", "07:43", "07:48"], ["08:30", "08:33", "08:37", "08:43", "08:48"], ["09:30", "09:33", "09:37", "09:43", "09:48"], ["10:30", "10:33", "10:37", "10:43", "10:48"], ["13:00", "13:03", "13:07", "13:13", "13:18"], ["14:30", "14:33", "14:37", "14:43", "14:48"], ["15:30", "15:33", "15:37", "15:43", "15:48"], ["16:00", "16:03", "16:07", "16:13", "16:18"], ["16:30", "16:33", "16:37", "16:43", "16:48"], ["17:00", "17:03", "17:07", "17:13", "17:18"], ["18:00", "18:06", "18:10", "18:16", "18:22"], ["18:30", "18:33", "18:37", "18:43", "18:48"], ["19:30", "19:33", "19:37", "19:43", "19:48"]], "sab": [["06:45", "06:48", "06:52", "06:58", "07:03"], ["11:30", "11:33", "11:37", "11:43", "11:48"], ["14:30", "14:33", "14:37", "14:43", "14:48"]], "dom": [["10:00", "10:03", "10:07", "10:13", "10:18"], ["17:00", "17:03", "17:07", "17:13", "17:18"]]}}}}, "1223": {"title": "1223", "short": "Vale de Cambra ↔ Porto (Camélias)", "name": "Vale de Cambra - Porto (Camélias)", "tagline": "Só dias úteis", "note": "Só circula em dias úteis. (Linha completa segue até Azeméis / Parque das Camélias.)", "dirs": {"ida": {"label": "Vale de Cambra → Porto (Camélias)", "stops": ["Vale de Cambra (CCT)", "Areais (Vicaima)", "Arrifaninha", "E.N. 227 (Cruz. Carregosa)", "D. João II (Metro)", "Parque das Camélias (CCT)"], "trips": {"du": [["07:08", "07:11", "07:14", "07:15", "07:44", "08:00"], ["08:30", "08:32", "08:35", "08:36", "09:01", "09:10"], ["13:30", "13:32", "13:35", "13:36", "14:01", "14:10"], ["17:03", "17:06", "17:09", "17:10", "17:39", "17:55"]], "sab": [], "dom": []}}, "volta": {"label": "Porto (Camélias) → Vale de Cambra", "stops": ["Parque das Camélias (CCT)", "D. João II (Metro)", "E.N. 227 (Cruz. Carregosa)", "Arrifaninha", "Areais (Vicaima)", "Vale de Cambra (CCT)"], "trips": {"du": [["08:45", "08:54", "09:24", "09:25", "09:27", "09:30"], ["09:15", "09:24", "09:54", "09:55", "09:57", "09:59"], ["12:30", "12:39", "13:09", "13:10", "13:12", "13:14"], ["18:30", "18:40", "19:13", "19:14", "19:17", "19:23"]], "sab": [], "dom": []}}}}, "1410": {"title": "1410", "short": "SJ Madeira ↔ Porto (Campanhã)", "name": "S. João da Madeira ↔ Porto (Campanhã)", "tagline": "Via A32", "note": "Via A32.", "dirs": {"ida": {"label": "S. João da Madeira → Porto (Campanhã)", "stops": ["S. João da Madeira (CCT)", "Rua Enedina Garcia", "Av. da Liberdade (Ponte)", "Campanhã (Estação)"], "trips": {"du": [["06:15", "06:16", "06:17", "06:50"], ["07:45", "07:46", "07:47", "08:40"], ["08:45", "08:46", "08:49", "09:35"], ["09:45", "09:46", "09:48", "10:20"], ["11:15", "11:16", "11:17", "11:50"], ["12:45", "12:46", "12:47", "13:20"], ["14:15", "14:16", "14:17", "14:50"], ["15:45", "15:46", "15:47", "16:20"], ["17:15", "17:16", "17:17", "17:55"], ["19:00", "19:01", "19:01", "19:40"], ["20:15", "20:16", "20:17", "20:50"]], "sab": [["08:15", "08:16", "08:20", "08:50"], ["11:30", "11:31", "11:35", "12:05"], ["14:30", "14:31", "14:35", "15:05"], ["17:30", "17:31", "17:35", "18:05"]], "dom": [["10:00", "10:01", "10:05", "10:35"], ["15:00", "15:01", "15:05", "15:35"], ["17:00", "17:01", "17:05", "17:35"]]}}, "volta": {"label": "Porto (Campanhã) → S. João da Madeira", "stops": ["Campanhã (Estação)", "Av. da Liberdade (Ponte)", "Quintã (Academia de Música)", "S. João da Madeira (CCT)"], "trips": {"du": [["07:00", "07:32", "07:34", "07:35"], ["08:45", "09:18", "09:19", "09:20"], ["09:45", "10:22", "10:24", "10:25"], ["10:30", "10:58", "10:59", "11:00"], ["12:00", "12:30", "12:32", "12:35"], ["13:30", "14:01", "14:03", "14:05"], ["15:00", "15:31", "15:33", "15:35"], ["16:30", "17:13", "17:13", "17:15"], ["18:00", "18:43", "18:43", "18:45"], ["19:40", "20:16", "20:18", "20:20"], ["21:00", "21:31", "21:33", "21:35"]], "sab": [["09:00", "09:30", "09:33", "09:35"], ["12:15", "12:45", "12:47", "12:50"], ["15:15", "15:45", "15:47", "15:50"], ["18:15", "18:45", "18:47", "18:50"]], "dom": [["11:00", "11:30", "11:33", "11:35"], ["16:00", "16:30", "16:33", "16:35"], ["18:00", "18:30", "18:33", "18:35"]]}}}}, "2026": {"title": "2026", "short": "SJ Madeira ↔ Porto (Camélias)", "name": "S. João da Madeira ↔ Porto (Camélias)", "tagline": "Via A1", "note": "Via A1. Só são apresentadas ligações diretas até / desde Parque das Camélias.", "dirs": {"ida": {"label": "S. João da Madeira → Porto (Camélias)", "stops": ["S. João da Madeira (CCT)", "C. D. Feirense", "Hospital S. Sebastião", "S. Paulo Cruz", "Zona Comercial", "D. João II (Metro)", "Parque das Camélias (CCT)"], "trips": {"du": [["06:45", "07:00", "07:01", "07:02", "07:05", "07:25", "07:35"], ["07:15", "07:33", "07:34", "07:37", "07:40", "08:00", "08:15"], ["08:45", "09:03", "09:04", "09:07", "09:10", "09:30", "09:45"], ["10:00", "10:18", "10:19", "10:22", "10:25", "10:45", "10:55"], ["10:30", "10:48", "10:49", "10:52", "10:55", "11:15", "11:25"], ["12:00", "12:18", "12:19", "12:22", "12:25", "12:45", "12:55"], ["12:30", "12:48", "12:49", "12:50", "12:54", "13:10", "13:20"], ["13:00", "13:18", "13:19", "13:22", "13:25", "13:45", "13:55"], ["14:00", "14:18", "14:19", "14:22", "14:25", "14:45", "14:55"], ["14:30", "14:48", "14:49", "14:52", "14:55", "15:15", "15:25"], ["16:00", "16:18", "16:19", "16:22", "16:25", "16:45", "16:55"], ["16:15", "16:33", "16:34", "16:37", "16:40", "17:00", "17:10"], ["16:30", "16:48", "16:49", "16:52", "16:55", "17:15", "17:30"], ["17:00", "17:18", "17:19", "17:22", "17:25", "17:45", "18:00"], ["18:00", "18:18", "18:19", "18:22", "18:25", "18:45", "19:00"], ["18:30", "18:48", "18:49", "18:52", "18:55", "19:14", "19:20"], ["19:30", "19:48", "19:49", "19:51", "19:53", "20:12", "20:20"], ["20:30", "20:44", "20:45", "20:47", "20:49", "21:06", "21:20"]], "sab": [["07:00", "07:15", "07:16", "07:17", "07:21", "07:39", "07:45"], ["09:00", "09:15", "09:16", "09:17", "09:23", "09:43", "09:55"], ["15:30", "15:45", "15:46", "15:47", "15:50", "16:10", "16:20"], ["17:30", "17:45", "17:46", "17:47", "17:50", "18:10", "18:20"]], "dom": [["08:00", "08:15", "08:16", "08:17", "08:21", "08:39", "08:45"], ["13:00", "13:15", "13:16", "13:17", "13:21", "13:40", "13:55"], ["19:00", "19:15", "19:16", "19:17", "19:20", "19:40", "19:50"]]}}, "volta": {"label": "Porto (Camélias) → S. João da Madeira", "stops": ["Parque das Camélias (CCT)", "D. João II (Metro)", "Zona Comercial", "Hospital S. Sebastião", "C. D. Feirense", "S. João da Madeira (CCT)"], "trips": {"du": [["07:45", "07:55", "08:13", "08:16", "08:17", "08:35"], ["08:45", "08:55", "09:15", "09:18", "09:20", "09:40"], ["10:00", "10:15", "10:35", "10:41", "10:42", "11:00"], ["11:00", "11:15", "11:35", "11:41", "11:42", "12:00"], ["11:30", "11:43", "12:00", "12:03", "12:04", "12:25"], ["13:00", "13:13", "13:30", "13:33", "13:34", "13:55"], ["13:30", "13:43", "14:00", "14:03", "14:04", "14:25"], ["14:00", "14:13", "14:30", "14:33", "14:34", "14:55"], ["15:00", "15:13", "15:30", "15:33", "15:34", "15:55"], ["15:30", "15:43", "16:00", "16:03", "16:04", "16:25"], ["17:00", "17:15", "17:35", "17:41", "17:42", "18:05"], ["17:30", "17:45", "18:05", "18:11", "18:12", "18:35"], ["18:00", "18:15", "18:35", "18:41", "18:42", "19:05"], ["18:30", "18:45", "19:05", "19:11", "19:12", "19:30"], ["19:00", "19:15", "19:35", "19:41", "19:42", "20:00"], ["19:30", "19:45", "20:05", "20:11", "20:12", "20:30"], ["20:30", "20:40", "21:00", "21:04", "21:05", "21:20"], ["21:30", "21:40", "22:00", "22:03", "22:04", "22:15"]], "sab": [["07:55", "08:04", "08:20", "08:23", "08:24", "08:40"], ["10:00", "10:08", "10:25", "10:27", "10:28", "10:55"], ["16:30", "16:40", "17:00", "17:03", "17:04", "17:20"], ["18:30", "18:40", "19:00", "19:03", "19:04", "19:20"]], "dom": [["09:00", "09:09", "09:25", "09:27", "09:28", "09:45"], ["14:00", "14:08", "14:25", "14:27", "14:28", "14:45"], ["20:00", "20:10", "20:20", "20:23", "20:24", "20:50"]]}}}}};
+const DATA = {"1215": {"title": "1215", "short": "Vale de Cambra ↔ SJ Madeira", "name": "Vale de Cambra ↔ S. João da Madeira", "tagline": "", "note": "Alguns horários de dias úteis aplicam-se apenas em período escolar.", "dirs": {"ida": {"label": "Vale de Cambra → S. João da Madeira", "stops": ["Vale de Cambra (CCT)", "Arrifaninha", "Farmácia", "Av. da Liberdade (Ponte)", "S. João da Madeira (CCT)"], "trips": {"du": [["06:30", "06:35", "06:41", "06:45", "06:48"], ["07:00", "07:05", "07:11", "07:15", "07:18"], ["07:30", "07:35", "07:41", "07:45", "07:48"], ["08:00", "08:05", "08:11", "08:15", "08:18"], ["09:00", "09:05", "09:11", "09:15", "09:18"], ["10:00", "10:05", "10:11", "10:15", "10:18"], ["12:30", "12:35", "12:41", "12:45", "12:48"], ["14:00", "14:05", "14:11", "14:15", "14:18"], ["15:00", "15:05", "15:11", "15:15", "15:18"], ["16:00", "16:05", "16:11", "16:15", "16:18"], ["16:30", "16:35", "16:41", "16:45", "16:48"], ["17:00", "17:05", "17:11", "17:16", "17:22"], ["18:00", "18:05", "18:11", "18:16", "18:22"], ["19:00", "19:05", "19:11", "19:16", "19:22"]], "sab": [["08:30", "08:35", "08:41", "08:45", "08:48"], ["12:00", "12:05", "12:11", "12:15", "12:18"], ["16:50", "16:55", "17:01", "17:05", "17:08"]], "dom": [["10:30", "10:35", "10:41", "10:45", "10:48"], ["17:30", "17:35", "17:41", "17:45", "17:48"]]}}, "volta": {"label": "S. João da Madeira → Vale de Cambra", "stops": ["S. João da Madeira (CCT)", "Av. da Liberdade (Ponte)", "Farmácia", "Arrifaninha", "Vale de Cambra (CCT)"], "trips": {"du": [["06:30", "06:33", "06:37", "06:43", "06:48"], ["07:15", "07:18", "07:22", "07:28", "08:05"], ["08:30", "08:33", "08:37", "08:43", "08:48"], ["09:30", "09:33", "09:37", "09:43", "09:48"], ["10:30", "10:33", "10:37", "10:43", "10:48"], ["13:00", "13:03", "13:07", "13:13", "13:18"], ["14:30", "14:33", "14:37", "14:43", "14:48"], ["15:30", "15:33", "15:37", "15:43", "15:48"], ["16:00", "16:03", "16:07", "16:13", "16:18"], ["16:30", "16:33", "16:37", "16:43", "16:48"], ["17:00", "17:03", "17:07", "17:13", "17:18"], ["18:00", "18:06", "18:10", "18:16", "18:22"], ["18:30", "18:33", "18:37", "18:43", "18:48"], ["19:30", "19:33", "19:37", "19:43", "19:48"]], "sab": [["06:45", "06:48", "06:52", "06:58", "07:03"], ["11:30", "11:33", "11:37", "11:43", "11:48"], ["14:30", "14:33", "14:37", "14:43", "14:48"]], "dom": [["10:00", "10:03", "10:07", "10:13", "10:18"], ["17:00", "17:03", "17:07", "17:13", "17:18"]]}}}}, "1223": {"title": "1223", "short": "Vale de Cambra ↔ Porto (Camélias)", "name": "Vale de Cambra - Porto (Camélias)", "tagline": "Só dias úteis", "note": "Só circula em dias úteis. (Linha completa segue até Azeméis / Parque das Camélias.)", "dirs": {"ida": {"label": "Vale de Cambra → Porto (Camélias)", "stops": ["Vale de Cambra (CCT)", "Areais (Vicaima)", "Arrifaninha", "E.N. 227 (Cruz. Carregosa)", "D. João II (Metro)", "Parque das Camélias (CCT)"], "trips": {"du": [["07:08", "07:11", "07:14", "07:15", "07:44", "08:00"], ["08:30", "08:32", "08:35", "08:36", "09:01", "09:10"], ["13:30", "13:32", "13:35", "13:36", "14:01", "14:10"], ["17:03", "17:06", "17:09", "17:10", "17:39", "17:55"]], "sab": [], "dom": []}}, "volta": {"label": "Porto (Camélias) → Vale de Cambra", "stops": ["Parque das Camélias (CCT)", "D. João II (Metro)", "E.N. 227 (Cruz. Carregosa)", "Arrifaninha", "Areais (Vicaima)", "Vale de Cambra (CCT)"], "trips": {"du": [["08:45", "08:54", "09:24", "09:25", "09:27", "09:30"], ["09:15", "09:24", "09:54", "09:55", "09:57", "09:59"], ["12:30", "12:39", "13:09", "13:10", "13:12", "13:14"], ["18:30", "18:40", "19:13", "19:14", "19:17", "19:23"]], "sab": [], "dom": []}}}}, "1410": {"title": "1410", "short": "SJ Madeira ↔ Porto (Campanhã)", "name": "S. João da Madeira ↔ Porto (Campanhã)", "tagline": "Via A32", "note": "Via A32.", "dirs": {"ida": {"label": "S. João da Madeira → Porto (Campanhã)", "stops": ["S. João da Madeira (CCT)", "Rua Enedina Garcia", "Av. da Liberdade (Ponte)", "Campanhã (Estação)"], "trips": {"du": [["06:15", "06:16", "06:17", "06:50"], ["07:45", "07:46", "07:47", "08:40"], ["08:45", "08:46", "08:49", "09:35"], ["09:45", "09:46", "09:48", "10:20"], ["11:15", "11:16", "11:17", "11:50"], ["12:45", "12:46", "12:47", "13:20"], ["14:15", "14:16", "14:17", "14:50"], ["15:45", "15:46", "15:47", "16:20"], ["17:15", "17:16", "17:17", "17:55"], ["19:00", "19:01", "19:01", "19:40"], ["20:15", "20:16", "20:17", "20:50"]], "sab": [["08:15", "08:16", "08:20", "08:50"], ["11:30", "11:31", "11:35", "12:05"], ["14:30", "14:31", "14:35", "15:05"], ["17:30", "17:31", "17:35", "18:05"]], "dom": [["10:00", "10:01", "10:05", "10:35"], ["15:00", "15:01", "15:05", "15:35"], ["17:00", "17:01", "17:05", "17:35"]]}}, "volta": {"label": "Porto (Campanhã) → S. João da Madeira", "stops": ["Campanhã (Estação)", "Av. da Liberdade (Ponte)", "Quintã (Academia de Música)", "S. João da Madeira (CCT)"], "trips": {"du": [["07:00", "07:32", "07:34", "07:35"], ["08:45", "09:18", "09:19", "09:20"], ["09:45", "10:22", "10:24", "10:25"], ["10:30", "10:58", "10:59", "11:00"], ["12:00", "12:30", "12:32", "12:35"], ["13:30", "14:01", "14:03", "14:05"], ["15:00", "15:31", "15:33", "15:35"], ["16:30", "17:13", "17:13", "17:15"], ["18:00", "18:43", "18:43", "18:45"], ["19:40", "20:16", "20:18", "20:20"], ["21:00", "21:31", "21:33", "21:35"]], "sab": [["09:00", "09:30", "09:33", "09:35"], ["12:15", "12:45", "12:47", "12:50"], ["15:15", "15:45", "15:47", "15:50"], ["18:15", "18:45", "18:47", "18:50"]], "dom": [["11:00", "11:30", "11:33", "11:35"], ["16:00", "16:30", "16:33", "16:35"], ["18:00", "18:30", "18:33", "18:35"]]}}}}, "2026": {"title": "2026", "short": "SJ Madeira ↔ Porto (Camélias)", "name": "S. João da Madeira ↔ Porto (Camélias)", "tagline": "Via A1", "note": "Via A1. Só são apresentadas ligações diretas até / desde Parque das Camélias.", "dirs": {"ida": {"label": "S. João da Madeira → Porto (Camélias)", "stops": ["S. João da Madeira (CCT)", "C. D. Feirense", "Hospital S. Sebastião", "S. Paulo Cruz", "Zona Comercial", "D. João II (Metro)", "Parque das Camélias (CCT)"], "trips": {"du": [["06:45", "07:00", "07:01", "07:02", "07:05", "07:25", "07:35"], ["07:15", "07:33", "07:34", "07:37", "07:40", "08:00", "08:15"], ["08:45", "09:03", "09:04", "09:07", "09:10", "09:30", "09:45"], ["10:00", "10:18", "10:19", "10:22", "10:25", "10:45", "10:55"], ["10:30", "10:48", "10:49", "10:52", "10:55", "11:15", "11:25"], ["12:00", "12:18", "12:19", "12:22", "12:25", "12:45", "12:55"], ["12:30", "12:48", "12:49", "12:50", "12:54", "13:10", "13:20"], ["13:00", "13:18", "13:19", "13:22", "13:25", "13:45", "13:55"], ["14:00", "14:18", "14:19", "14:22", "14:25", "14:45", "14:55"], ["14:30", "14:48", "14:49", "14:52", "14:55", "15:15", "15:25"], ["16:00", "16:18", "16:19", "16:22", "16:25", "16:45", "16:55"], ["16:15", "16:33", "16:34", "16:37", "16:40", "17:00", "17:10"], ["16:30", "16:48", "16:49", "16:52", "16:55", "17:15", "17:30"], ["17:00", "17:18", "17:19", "17:22", "17:25", "17:45", "18:00"], ["18:00", "18:18", "18:19", "18:22", "18:25", "18:45", "19:00"], ["18:30", "18:48", "18:49", "18:52", "18:55", "19:14", "19:20"], ["19:30", "19:48", "19:49", "19:51", "19:53", "20:12", "20:20"], ["20:30", "20:44", "20:45", "20:47", "20:49", "21:06", "21:20"]], "sab": [["07:00", "07:15", "07:16", "07:17", "07:21", "07:39", "07:45"], ["09:00", "09:15", "09:16", "09:17", "09:23", "09:43", "09:55"], ["15:30", "15:45", "15:46", "15:47", "15:50", "16:10", "16:20"], ["17:30", "17:45", "17:46", "17:47", "17:50", "18:10", "18:20"]], "dom": [["08:00", "08:15", "08:16", "08:17", "08:21", "08:39", "08:45"], ["13:00", "13:15", "13:16", "13:17", "13:21", "13:40", "13:55"], ["19:00", "19:15", "19:16", "19:17", "19:20", "19:40", "19:50"]]}}, "volta": {"label": "Porto (Camélias) → S. João da Madeira", "stops": ["Parque das Camélias (CCT)", "D. João II (Metro)", "Zona Comercial", "Hospital S. Sebastião", "C. D. Feirense", "S. João da Madeira (CCT)"], "trips": {"du": [["07:45", "07:55", "08:13", "08:16", "08:17", "08:35"], ["08:45", "08:55", "09:15", "09:18", "09:20", "09:40"], ["10:00", "10:15", "10:35", "10:41", "10:42", "11:00"], ["11:00", "11:15", "11:35", "11:41", "11:42", "12:00"], ["11:30", "11:43", "12:00", "12:03", "12:04", "12:25"], ["13:00", "13:13", "13:30", "13:33", "13:34", "13:55"], ["13:30", "13:43", "14:00", "14:03", "14:04", "14:25"], ["14:00", "14:13", "14:30", "14:33", "14:34", "14:55"], ["15:00", "15:13", "15:30", "15:33", "15:34", "15:55"], ["15:30", "15:43", "16:00", "16:03", "16:04", "16:25"], ["17:00", "17:15", "17:35", "17:41", "17:42", "18:05"], ["17:30", "17:45", "18:05", "18:11", "18:12", "18:35"], ["18:00", "18:15", "18:35", "18:41", "18:42", "19:05"], ["18:30", "18:45", "19:05", "19:11", "19:12", "19:30"], ["19:00", "19:15", "19:35", "19:41", "19:42", "20:00"], ["19:30", "19:45", "20:05", "20:11", "20:12", "20:30"], ["20:30", "20:40", "21:00", "21:04", "21:05", "21:20"], ["21:30", "21:40", "22:00", "22:03", "22:04", "22:15"]], "sab": [["07:55", "08:04", "08:20", "08:23", "08:24", "08:40"], ["10:00", "10:08", "10:25", "10:27", "10:28", "10:55"], ["16:30", "16:40", "17:00", "17:03", "17:04", "17:20"], ["18:30", "18:40", "19:00", "19:03", "19:04", "19:20"]], "dom": [["09:00", "09:09", "09:25", "09:27", "09:28", "09:45"], ["14:00", "14:08", "14:25", "14:27", "14:28", "14:45"], ["20:00", "20:10", "20:20", "20:23", "20:24", "20:50"]]}}}}};
 const DAYS = {du:"Dias úteis", sab:"Sábado", dom:"Domingo"};
 const SWAP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16"/><path d="M3 8l4-4 4 4"/><path d="M17 20V4"/><path d="M21 16l-4 4-4-4"/></svg>`;
 const order = Object.keys(DATA);
 const T0 = 6*60, T1 = 23*60; // timeline 06h–23h
-let state = {line:"1223", dir:"ida", day:today(), spin:false};
+let state = {line:"1223", dir:"ida", day:today(), spin:false, showPast:false};
 
-function today(){ const d=new Date().getDay(); return d===0?"dom":d===6?"sab":"du"; }
+/* ===== Feriados nacionais (Portugal) ===== */
+function easter(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return new Date(y,mo-1,da); }
+function holidayName(date){
+  const _hcache = (window._hcache = window._hcache || {});
+  const y=date.getFullYear();
+  if(!_hcache[y]){
+    const E=easter(y), add=(n)=>{ const d=new Date(E); d.setDate(E.getDate()+n); return d; };
+    const list=[[new Date(y,0,1),"Ano Novo"],[add(-2),"Sexta-feira Santa"],[E,"Páscoa"],[new Date(y,3,25),"25 de Abril"],[new Date(y,4,1),"Dia do Trabalhador"],[add(60),"Corpo de Deus"],[new Date(y,5,10),"Dia de Portugal"],[new Date(y,7,15),"Assunção de Nossa Senhora"],[new Date(y,9,5),"Implantação da República"],[new Date(y,10,1),"Todos os Santos"],[new Date(y,11,1),"Restauração da Independência"],[new Date(y,11,8),"Imaculada Conceição"],[new Date(y,11,25),"Natal"]];
+    _hcache[y]={}; list.forEach(([d,n])=>{ _hcache[y][d.getMonth()+"-"+d.getDate()]=n; });
+  }
+  return _hcache[y][date.getMonth()+"-"+date.getDate()] || null;
+}
+function isHolidayToday(){ return !!holidayName(new Date()); }
+function dayLabelToday(){ const h=holidayName(new Date()); return h ? "Feriado" : DAYS[today()]; }
+function today(){ const n=new Date(); if(holidayName(n)) return "dom"; const d=n.getDay(); return d===0?"dom":d===6?"sab":"du"; }
 function nowMin(){ const n=new Date(); return n.getHours()*60+n.getMinutes(); }
 function toMin(t){ const [h,m]=t.split(":").map(Number); return h*60+m; }
 function pad(n){ return String(n).padStart(2,"0"); }
@@ -265,7 +516,7 @@ function renderNext(){
   const now = nowMin();
   const i = trips.findIndex(t=>toMin(t[0])>=now);
   const [ra,rb] = ends(dirData);
-  document.getElementById("nxDay").textContent = "Hoje · " + DAYS[today()];
+  document.getElementById("nxDay").textContent = "Hoje · " + dayLabelToday();
   const box = document.getElementById("nx");
   if(i===-1){
     box.innerHTML = `<div class="nxNone">${trips.length ? "Não há mais partidas hoje" : "Esta linha não circula hoje"}<small>Consulta os horários abaixo.</small></div>`;
@@ -274,8 +525,8 @@ function renderNext(){
   const d = toMin(trips[i][0]) - now, h = Math.floor(d/60), m = d%60;
   const inTxt = d<=0 ? "Agora" : "daqui a " + (h ? `${h}h${m?pad(m):""}` : `${m} min`);
   box.innerHTML = `
-    <div class="nxTop"><span class="nxTime num">${trips[i][0]}</span><span class="nxIn">${inTxt}</span></div>
-    <div class="nxRoute"><span class="nxLine">Linha ${DATA[state.line].title}</span><b>${ra}</b> → <b>${rb}</b></div>`;
+    <div class="nxTop"><span class="nxTime num">${trips[i][0]}</span></div>
+    <div class="bestArr nxOne"><span class="nxLine">${DATA[state.line].title}</span> Sai ${fromTxt((trips[i].stops||dirData.stops)[0])} <span class="nw">· <span class="inRed">${inTxt}</span></span></div>`;
   box.onclick = ()=> openStops(dirData, trips[i]);
 }
 
@@ -287,13 +538,13 @@ function renderLines(){
       const [a,b] = ends(l.dirs[state.dir]);
       return `<div class="row on"><span class="n">${n}</span>
         <div class="route" id="route"><div class="k">De</div><div class="v">${a}</div><div class="gap"></div><div class="k">Para</div><div class="v">${b}</div></div>
-        <button class="inv ${state.spin?"spin":""}" id="swap">Inverter ${SWAP}</button></div>`;
+        <button class="inv ${state.spin?"spin":""}" id="swap" aria-label="Inverter sentido">${SWAP}</button></div>`;
     }
     return `<button class="row" data-k="${k}"><span class="n">${n}</span>
       <span class="name">${l.name.replace(" - "," ↔ ")}${l.tagline?`<br><span class="via">${l.tagline}</span>`:""}</span></button>`;
   }).join("");
   box.querySelectorAll("button.row").forEach(b=> b.onclick = ()=>{
-    state.line=b.dataset.k; state.dir="ida"; state.spin=false; renderAll();
+    state.line=b.dataset.k; state.dir="ida"; state.spin=false; state.showPast=false; renderAll();
 
   });
   document.getElementById("swap").onclick = ()=>{
@@ -313,7 +564,7 @@ function renderSeg(){
     const b = document.createElement("button");
     b.className = "segBtn" + (d===state.day?" active":"");
     b.innerHTML = DAYS[d] + (d===today() ? '<span class="td">hoje</span>' : "");
-    b.onclick = ()=>{ state.day=d; renderTimes(); };
+    b.onclick = ()=>{ state.day=d; state.showPast=false; renderTimes(); };
     seg.appendChild(b);
   });
   document.getElementById("thumb").style.transform = `translateX(${keys.indexOf(state.day)*100}%)`;
@@ -329,19 +580,32 @@ function renderTimes(){
   if(!trips.length){ box.innerHTML = `<div class="empty">Sem serviço neste dia.</div>`; return; }
   const now = nowMin(), isToday = state.day===today();
   const nx = isToday ? trips.findIndex(t=>toMin(t[0])>=now) : -1;
-  box.innerHTML = `<div class="grid">` + trips.map((t,i)=>{
+  const pastN = isToday ? (nx===-1 ? trips.length : nx) : 0;
+  const canHide = false;
+  const showPast = !canHide || state.showPast;
+  box.innerHTML = (canHide ? `<button class="pastBtn2" id="pastBtn2">${state.showPast?"Esconder":"Ver"} ${pastN} ${pastN===1?"anterior":"anteriores"}</button>` : "")
+    + `<div class="grid">` + trips.map((t,i)=>{
     const past = isToday && (nx===-1 || i<nx);
+    if(past && !showPast) return "";
     return `<button class="t num ${past?"past":""} ${i===nx?"nx":""}" data-i="${i}">${t[0]}</button>`;
   }).join("") + `</div><div class="hint">Toca numa hora para ver as paragens</div>`;
+  const pb2=document.getElementById("pastBtn2"); if(pb2) pb2.onclick=()=>{ state.showPast=!state.showPast; renderTimes(); };
   box.querySelectorAll("[data-i]").forEach(b=> b.onclick = ()=> openStops(dirData, trips[+b.dataset.i]));
 }
 
-function renderAll(){ renderNext(); renderLines(); renderTimes(); }
+function holidayBanner(){
+  const h=holidayName(new Date());
+  let el=document.getElementById("holBanner");
+  if(!h){ if(el) el.remove(); return; }
+  if(!el){ el=document.createElement("div"); el.id="holBanner"; el.className="holBanner"; document.querySelector(".top").after(el); }
+  el.innerHTML=`<b>Hoje é feriado</b> · ${h}. Os horários mostrados são os de domingo e feriados.`;
+}
+function renderAll(){ holidayBanner(); renderNext(); renderLines(); renderTimes(); }
 
 function closeSheet(){ document.getElementById("ov").classList.remove("show"); }
 function openStops(dirData, trip){
   const stops = dirData.stops;
-  document.getElementById("sK").textContent = `Linha ${DATA[state.line].title} · Partida`;
+  document.getElementById("sK").textContent = `${DATA[state.line].title} · Partida`;
   document.getElementById("sT").textContent = trip[0];
   document.getElementById("sS").textContent = `${dirData.label} · ${stops.length} paragens`;
   document.getElementById("stops").innerHTML = stops.map((n,i)=>
@@ -373,14 +637,22 @@ const OAZ_VDC = [
 ];
 const MIN_XFER = 5; // minutos mínimos para a troca
 const TIGHT = 10;   // abaixo disto, avisar que a troca é apertada
-let pstate = { dir:"ida", per:"esc", spin:false };
+let pstate = { dir:"ida", per:"esc", spin:false, day:today(), showPast:false };
 
 function fromMin(m){ return pad(Math.floor(m/60))+":"+pad(m%60); }
 function durTxt(m){ const h=Math.floor(m/60), r=m%60; return h ? `${h}h${r?pad(r):""}` : `${r} min`; }
 
-function dayKey(date){ const d=date.getDay(); return d===0?"dom":d===6?"sab":"du"; }
+function dayKey(date){ if(holidayName(date)) return "dom"; const d=date.getDay(); return d===0?"dom":d===6?"sab":"du"; }
 function portoOptions(dayType){
   const opts=[];
+  if(dayType!=="du"){
+    // Fim de semana: só S. João da Madeira ⇄ Porto (1410 Campanhã / 2026 Camélias)
+    ["1410","2026"].forEach(k=>{
+      const d=DATA[k].dirs[pstate.dir];
+      (d.trips[dayType]||[]).forEach(t=> opts.push({dep:toMin(t[0]), arr:toMin(t[t.length-1]), legs:[{line:k, stops:d.stops, t}], xfer:null, wk:true}));
+    });
+    return opts.sort((a,b)=>a.dep-b.dep);
+  }
   const d1223 = DATA["1223"].dirs[pstate.dir];
   (d1223.trips[dayType]||[]).forEach(t=> opts.push({dep:toMin(t[0]), arr:toMin(t[t.length-1]), legs:[{line:"1223", stops:d1223.stops, t}], xfer:null}));
   if(pstate.dir==="ida"){
@@ -399,9 +671,17 @@ function portoOptions(dayType){
           }
         });
       });
+      let alt=null;
+      if(best) ["1410","2026"].forEach(k=>{
+        (DATA[k].dirs.ida.trips[dayType]||[]).forEach(t2=>{
+          const dep2=toMin(t2[0]); if(dep2<=best.dep2) return;
+          const arr=toMin(t2[t2.length-1]);
+          if(!alt || arr<alt.arr || (arr===alt.arr && dep2<alt.dep)) alt={line:k, dep:dep2, arr, to:/Campanh/.test(t2.length&&DATA[k].dirs.ida.stops.slice(-1)[0])?"Campanhã":"Camélias"};
+        });
+      });
       if(best) opts.push({dep:toMin(t1[0]), arr:best.arr,
         legs:[{line:"1215", stops:a.stops, t:t1}, {line:best.k, stops:best.d.stops, t:best.t2}],
-        xfer:{kind:"sjm", at:"S. João da Madeira (CCT)", short:"S. João da Madeira", wait:best.dep2-arrSJM, line:best.k}});
+        xfer:{kind:"sjm", at:"S. João da Madeira (CCT)", short:"S. João da Madeira", wait:best.dep2-arrSJM, line:best.k, alt}});
     });
   } else {
     // Porto (1410 Campanhã / 2026 Camélias) → S. João da Madeira + 1215 → Vale de Cambra
@@ -415,20 +695,29 @@ function portoOptions(dayType){
           const dep2=toMin(t2[0]);
           if(dep2 >= arrSJM + MIN_XFER){ const arr=toMin(t2[t2.length-1]); if(!best || arr<best.arr) best={t2,dep2,arr}; }
         });
+        let alt=null;
+        if(best) (c.trips[dayType]||[]).forEach(t2=>{
+          const dep2=toMin(t2[0]); if(dep2<=best.dep2) return;
+          const arr=toMin(t2[t2.length-1]);
+          if(!alt || arr<alt.arr) alt={line:"1215", dep:dep2, arr, to:"Vale de Cambra"};
+        });
         if(best) opts.push({dep:toMin(t1[0]), arr:best.arr,
           legs:[{line:k, stops:d.stops, t:t1}, {line:"1215", stops:c.stops, t:best.t2}],
-          xfer:{kind:"sjm", at:"S. João da Madeira (CCT)", short:"S. João da Madeira", wait:best.dep2-arrSJM, line:"1215"}});
+          xfer:{kind:"sjm", at:"S. João da Madeira (CCT)", short:"S. João da Madeira", wait:best.dep2-arrSJM, line:"1215", alt}});
       });
     });
   }
-  const keep = opts.filter(o=> !opts.some(q=> q!==o && q.dep>=o.dep && q.arr<=o.arr && (q.dep>o.dep || q.arr<o.arr)));
-  // se duas opções forem iguais (mesma partida e chegada), fica a direta
-  const uniq = keep.filter((o,i)=> !keep.some((q,j)=> j<i && q.dep===o.dep && q.arr===o.arr));
+  // só compara opções que partem do mesmo sítio (Campanhã e Camélias são sítios diferentes)
+  const org = o => o.legs[0].stops[0];
+  const keep = opts.filter(o=> !opts.some(q=> q!==o && org(q)===org(o) && q.dep>=o.dep && q.arr<=o.arr && (q.dep>o.dep || q.arr<o.arr)));
+  // se duas opções do mesmo sítio forem iguais (mesma partida e chegada), fica a direta
+  const uniq = keep.filter((o,i)=> !keep.some((q,j)=> j<i && org(q)===org(o) && q.dep===o.dep && q.arr===o.arr));
   return uniq.sort((a,b)=>a.dep-b.dep);
 }
 /* Depois da última ligação possível para Vale de Cambra: autocarros do Porto que só chegam a S. João da Madeira */
-function sjmOnlyToday(){
-  const dt=today(), now=nowMin(), out=[];
+function sjmOnlyToday(dt, now){
+  const out=[];
+  if(dt!=="du") return out;
   if(pstate.dir==="volta"){
     const all = portoOptions(dt);
     const lastDep = all.length ? Math.max(...all.map(o=>o.dep)) : -1;
@@ -442,39 +731,89 @@ function sjmOnlyToday(){
   } else {
     // ida: partidas de S. João da Madeira para o Porto depois da última que ainda se apanha vindo de Vale de Cambra
     const full = portoOptions(dt).filter(o=>o.dep>=now);
+    const usedDeps = full.filter(o=>o.xfer).map(o=>o.legs[1].line+"@"+o.legs[1].t[0]);
     const lastUsed = Math.max(-1, ...full.filter(o=>o.xfer).map(o=>toMin(o.legs[1].t[0])));
+    const weekend = dt!=="du";
     ["1410","2026"].forEach(k=>{
       const d=DATA[k].dirs.ida;
       (d.trips[dt]||[]).forEach(t=>{
         const dep=toMin(t[0]);
-        if(dep>=now && dep>lastUsed) out.push({dep, arr:toMin(t[t.length-1]), legs:[{line:k, stops:d.stops, t}], xfer:null, sjmOnly:true});
+        const ok = weekend ? !usedDeps.includes(k+"@"+t[0]) : dep>lastUsed;
+        if(dep>=now && ok) out.push({dep, arr:toMin(t[t.length-1]), legs:[{line:k, stops:d.stops, t}], xfer:null, sjmOnly:true});
       });
     });
   }
   return out.sort((a,b)=>a.dep-b.dep);
 }
-function sjmHTML(list, top){
+function sjmHTML(list, top, isSel){
   if(!list.length) return "";
+  const hj = isSel ? "hoje" : "neste dia";
   const ida = pstate.dir==="ida";
   const title = ida ? "Só desde S. João da Madeira" : "Só até S. João da Madeira";
+  const wk = false;
   const warn = ida
-    ? `<b>Atenção:</b> ${top?"hoje já não há ligação desde Vale de Cambra.":"depois das opções acima já não há ligação desde Vale de Cambra."} Estes autocarros partem de <b>S. João da Madeira (CCT)</b> — tens de chegar lá por outra forma (boleia, táxi…).`
-    : `<b>Atenção:</b> ${top?"hoje já não há ligação para Vale de Cambra.":"depois das opções acima já não há ligação para Vale de Cambra."} Estes autocarros só te levam até <b>S. João da Madeira (CCT)</b> — a partir daí vais precisar de outra forma de chegar a casa (boleia, táxi…).`;
-  return `<div class="sec"><div class="ttl">${title}</div><div class="m">${list.length} hoje</div></div>
+    ? `<b>Atenção:</b> ${top?hj+" já não há ligação desde Vale de Cambra.":(wk?"ao fim de semana há poucos autocarros de Vale de Cambra para S. João da Madeira, por isso nem todos estes têm ligação.":"depois das opções acima já não há ligação desde Vale de Cambra.")} Estes autocarros partem de <b>S. João da Madeira (CCT)</b> — tens de chegar lá por outra forma (boleia, táxi…).`
+    : `<b>Atenção:</b> ${top?hj+" já não há ligação para Vale de Cambra.":"depois das opções acima já não há ligação para Vale de Cambra."} Estes autocarros só te levam até <b>S. João da Madeira (CCT)</b> — a partir daí vais precisar de outra forma de chegar a casa (boleia, táxi…).`;
+  return `<div class="sjmDet"><div class="sec"><div class="ttl">${title}</div><div class="m">${list.length} ${hj}</div></div>
     <div class="rule"></div>
     <div class="sjmWarn">${warn}</div>
     ${list.map((o,i)=>`<button class="opt sjm" data-s="${i}">
-      <div class="mid"><div class="tt num">${fromMin(o.dep)}<span>→</span>${fromMin(o.arr)}</div>
-      <div class="legs"><span class="chip">${o.legs[0].line}</span> ${ida?"desde":"até"} S. João da Madeira <span class="tight">${ida?"Sem ligação desde Vale de Cambra":"Sem ligação para Vale de Cambra"}</span></div></div>
-      <div class="du">${durTxt(o.arr-o.dep)}<br><span style="color:var(--ink)">${ida?"":"de "}${destName(o).replace("Porto (","").replace(")","")}</span></div></button>`).join("")}`;
+      <div class="mid"><div class="tt num">${fromMin(o.dep)} <span class="ttFrom">${fromTxt(o.legs[0].stops[0])}</span></div>
+      <div class="legs">${legsHTML(o)}</div></div>
+      </button>`).join("")}</div>`;
 }
 
+function placeName(n){
+  if(/Vale de Cambra/.test(n)) return "Vale de Cambra";
+  if(/S\. João da Madeira/.test(n)) return "S. João da Madeira";
+  if(/Camélias/.test(n)) return "Porto (Camélias)";
+  if(/Campanh/.test(n)) return "Porto (Campanhã)";
+  return n.replace(" (CCT)","");
+}
+function tripPoints(o){
+  const A=o.legs[0], B=o.legs[1], pts=[{n:placeName(A.stops[0]), t:A.t[0]}];
+  if(B) pts.push({n:placeName(A.stops[A.stops.length-1]), t:A.t[A.t.length-1], t2:B.t[0]});
+  const Z=B||A; pts.push({n:placeName(Z.stops[Z.stops.length-1]), t:Z.t[Z.t.length-1]});
+  return pts;
+}
+function stripLine(o){
+  return `<div class="strip">`+tripPoints(o).map(p=>`<span>${p.n.replace("Porto (","").replace(")","")} <b class="num">${p.t}${p.t2?"–"+p.t2:""}</b></span>`).join('<i>→</i>')+`</div>`;
+}
+function stripBlock(o){
+  const pts=tripPoints(o);
+  return `<div class="pts">`+pts.map((p,k)=>`<div class="pt ${k===0?"a":k===pts.length-1?"z":"m"}"><span class="pd"></span><span class="pn">${p.n}</span><span class="pv num">${p.t2?`${p.t} <small>chega</small> · ${p.t2} <small>sai</small>`:p.t}</span></div>`).join("")+`</div>`;
+}
+function cap(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
+function shortPlace(o, prep){
+  const n=destName(o);
+  if(/Campanh/.test(n)) return prep==="de" ? "de Campanhã" : "Campanhã";
+  if(/Camélias/.test(n)) return prep==="de" ? "das Camélias" : "Camélias";
+  return (prep==="de"?"de ":"")+n;
+}
 function destName(o){ const L = pstate.dir==="ida" ? o.legs[o.legs.length-1] : o.legs[0]; const n = pstate.dir==="ida" ? L.stops[L.stops.length-1] : L.stops[0];
   return /Campanh/.test(n) ? "Porto (Campanhã)" : /Camélias/.test(n) ? "Porto (Camélias)" : n.replace(" (CCT)",""); }
 
-function legsHTML(o){
-  if(!o.xfer) return `<span class="chip">${o.legs[0].line}</span> Direto`;
-  return `<span class="chip">${o.legs[0].line}</span> → <span class="chip">${o.legs[1].line}</span> troca em ${o.xfer.short}${o.xfer.wait<TIGHT?` <span class="tight">Troca apertada · ${o.xfer.wait} min</span>`:""}`;
+function fromTxt(n){ if(/Campanh/.test(n)) return "de Campanhã"; if(/Camélias/.test(n)) return "das Camélias"; if(/Vale de Cambra/.test(n)) return "de Vale de Cambra"; if(/S\. João da Madeira/.test(n)) return "de S. João da Madeira"; return "de "+n; }
+function toTxt(n){ if(/Campanh/.test(n)) return "para Campanhã"; if(/Camélias/.test(n)) return "para as Camélias"; if(/Vale de Cambra/.test(n)) return "para Vale de Cambra"; if(/S\. João da Madeira/.test(n)) return "para S. João da Madeira"; return "para "+n; }
+function bestRest(o){
+  const A=o.legs[0], B=o.legs[1], Z=B||A, dest=Z.stops[Z.stops.length-1];
+  if(!o.xfer){
+    const porto = /Campanh|Camélias/.test(dest);
+    return (porto||o.wk) ? `<div class="legs"><span class="from">Direto ${toTxt(dest)}</span></div>` : `<div class="legs"><span class="from">Direto</span></div>`;
+  }
+  const w=o.xfer.wait;
+  return `<div class="legs"><span class="chain">→ S. João da Madeira → <span class="chip">${B.line}</span> ${toTxt(dest)}</span><span class="xf">O ${B.line} sai às <b class="num">${B.t[0]}</b> · ${w<TIGHT?`<span class="tight">Troca apertada · ${w} min</span>`:`${w} min para a troca`}</span>${w<TIGHT&&o.xfer.alt?`<div class="altLine">Se perderes a ligação, há o ${o.xfer.alt.line} das ${fromMin(o.xfer.alt.dep)} e chegas às ${fromMin(o.xfer.alt.arr)}.</div>`:""}</div>`;
+}
+function legsHTML(o, withTimes=true, past=false){
+  const A=o.legs[0], B=o.legs[1], Z=B||A;
+  const orig=A.stops[0], dest=Z.stops[Z.stops.length-1];
+  const porto = n => /Campanh|Camélias/.test(n);
+  if(!o.xfer){
+    const showTo = porto(dest) || o.wk || o.sjmOnly;
+    return `<span class="chip">${A.line}</span> <span class="from">Direto${showTo?" "+toTxt(dest):""}</span>`;
+  }
+  const w = o.xfer.wait;
+  return `<span class="chain"><span class="chip">${A.line}</span> → S. João da Madeira → <span class="chip">${B.line}</span> ${toTxt(dest)}</span><span class="xf">O ${B.line} sai às <b class="num">${B.t[0]}</b> · ${w<TIGHT&&!past?`<span class="tight">Troca apertada · ${w} min</span>`:`${w} min para a troca`}</span>${w<TIGHT&&!past&&o.xfer.alt?`<div class="altLine">Se perderes a ligação, há o ${o.xfer.alt.line} das ${fromMin(o.xfer.alt.dep)} e chegas às ${fromMin(o.xfer.alt.arr)}.</div>`:""}`;
 }
 
 function nextDayWithService(){
@@ -482,74 +821,98 @@ function nextDayWithService(){
   for(let k=1;k<=7;k++){ const d=new Date(base); d.setDate(base.getDate()+k); const key=dayKey(d); if(portoOptions(key).length) return {k, wd:d.getDay(), key}; }
 }
 
+function renderPSeg(){
+  const seg=document.getElementById("pSeg");
+  seg.querySelectorAll(".segBtn").forEach(x=>x.remove());
+  const keys=Object.keys(DAYS);
+  keys.forEach(d=>{
+    const btn=document.createElement("button");
+    btn.className="segBtn"+(d===pstate.day?" active":"");
+    btn.innerHTML=DAYS[d]+(d===today()?'<span class="td">hoje</span>':"");
+    btn.onclick=()=>{ pstate.day=d; pstate.showPast=false; renderPorto(); };
+    seg.appendChild(btn);
+  });
+  document.getElementById("pThumb").style.transform=`translateX(${keys.indexOf(pstate.day)*100}%)`;
+}
+
 function renderPorto(){
-  const now=nowMin(), dt=today();
-  document.getElementById("pDay").textContent = "Hoje · " + DAYS[dt];
-  const [a,b] = pstate.dir==="ida" ? ["Vale de Cambra","Porto"] : ["Porto","Vale de Cambra"];
+  const dt=pstate.day, isSel = dt===today(), now = isSel ? nowMin() : -1;
+  document.getElementById("pDay").textContent = isSel ? "Hoje · " + dayLabelToday() : DAYS[dt];
+  document.getElementById("pTtl").textContent = isSel ? "Mais rápido agora" : "Mais rápido";
+  const home = dt==="du" ? "Vale de Cambra" : "S. João da Madeira";
+  const [a,b] = pstate.dir==="ida" ? [home,"Porto"] : ["Porto",home];
   document.getElementById("pDirBox").innerHTML = `<div class="pDir row on" style="border-bottom:1px solid var(--rule)">
     <div class="route" id="pRoute"><div class="k">De</div><div class="v">${a}</div><div class="gap"></div><div class="k">Para</div><div class="v">${b}</div></div>
-    <button class="inv ${pstate.spin?"spin":""}" id="pSwap">Inverter ${SWAP}</button></div>`;
+    <button class="inv ${pstate.spin?"spin":""}" id="pSwap" aria-label="Inverter sentido">${SWAP}</button></div>`;
   document.getElementById("pSwap").onclick = ()=>{
-    pstate.dir = pstate.dir==="ida"?"volta":"ida"; pstate.spin=!pstate.spin;
+    pstate.dir = pstate.dir==="ida"?"volta":"ida"; pstate.spin=!pstate.spin; pstate.showPast=false;
     if(navigator.vibrate) navigator.vibrate(8);
     document.getElementById("pSwap").classList.toggle("spin", pstate.spin);
     document.getElementById("pRoute").classList.add("fade");
     setTimeout(renderPorto, 170);
   };
   document.getElementById("pPer").innerHTML = "";
+  renderPSeg();
 
-  let opts = portoOptions(dt).filter(o=>o.dep>=now);
-  let dayLbl = "", isToday = true;
-  if(!opts.length){
-    const nd = nextDayWithService(); isToday=false;
-    dayLbl = !nd ? "" : nd.k===1 ? "amanhã" : ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"][nd.wd];
-    opts = nd ? portoOptions(nd.key) : [];
-  }
-  const sjmL = sjmOnlyToday();
+  const allOpts = portoOptions(dt);
+  const opts = allOpts.filter(o=>o.dep>=now);
+  const pastOpts = allOpts.filter(o=>o.dep<now);
+  const hasOpts = opts.length>0;
+  const sjmL = sjmOnlyToday(dt, now);
   const sT=document.getElementById("pSjmTop"), sB=document.getElementById("pSjmBottom");
-  sT.innerHTML = !isToday ? sjmHTML(sjmL, true) : "";
-  sB.innerHTML = isToday ? sjmHTML(sjmL, false) : "";
+  sT.innerHTML = !hasOpts ? sjmHTML(sjmL, true, isSel) : "";
+  sB.innerHTML = hasOpts ? sjmHTML(sjmL, false, isSel) : "";
   [sT,sB].forEach(box=> box.querySelectorAll(".opt.sjm").forEach(x=> x.onclick=()=> openTrip(sjmL[+x.dataset.s])));
   const best = document.getElementById("pBest"), list=document.getElementById("pList");
-  document.getElementById("pOtherHead").hidden = !isToday;
-  if(!isToday){
-    best.innerHTML = sjmL.length ? "" : `<div class="pNone"><div class="a">Hoje já não há autocarros</div></div>`;
-    list.innerHTML = ""; return;
+  const optRow = (o,idx,past,isBest) => `<button class="opt${past?" pastOpt":""}${isBest?" bestOpt":""}" data-${past?"p":"i"}="${idx}">
+      <div class="mid"><div class="tt num">${fromMin(o.dep)} <span class="ttFrom">${fromTxt(o.legs[0].stops[0])}</span></div><div class="legs">${legsHTML(o,true,past)}</div></div>
+      </button>`;
+  const pastToggle = pastOpts.length ? `<button class="pastRow" id="pPastBtn">${pstate.showPast?"Esconder anteriores":`${pastOpts.length} ${pastOpts.length===1?"horário anterior":"horários anteriores"}`} <span class="chev ${pstate.showPast?"up":""}">⌄</span></button>` : "";
+  const pastHTML = pastOpts.map((o,k)=>optRow(o,k,true)).join("");
+  const bindToggle = ()=>{ const b=document.getElementById("pPastBtn"); if(b) b.onclick=()=>{ pstate.showPast=!pstate.showPast; renderPorto(); }; };
+  const bindPast = ()=> list.querySelectorAll(".opt.pastOpt").forEach(x=> x.onclick=()=> openTrip(pastOpts[+x.dataset.p]));
+  document.getElementById("pOtherHead").hidden = !hasOpts && !pastOpts.length;
+  if(!hasOpts){
+    best.innerHTML = sjmL.length ? "" : `<div class="pNone"><div class="a">${isSel?"Hoje já não há autocarros":"Não há autocarros neste dia"}</div></div>`;
+    document.getElementById("pCount").textContent = pastOpts.length ? "já passaram" : "";
+    list.innerHTML = pastHTML; bindPast(); setPNote(dt); return;
   }
-  if(!opts.length){ best.innerHTML = `<div class="pNone"><div class="a">Sem ligações</div></div>`; list.innerHTML=""; return; }
+  const isToday = isSel, dayLbl = "neste dia";
   const o0 = opts[0];
   const d = o0.dep-now, h=Math.floor(d/60), m=d%60;
-  const inTxt = !isToday ? dayLbl : d<=0 ? "Agora" : "daqui a " + (h ? `${h}h${m?pad(m):""}` : `${m} min`);
+  const inTxt = !isToday ? DAYS[dt] : d<=0 ? "Agora" : "daqui a " + (h ? `${h}h${m?pad(m):""}` : `${m} min`);
   best.innerHTML = `
     <button class="best" id="bestBtn">
-      <div class="bestK">${isToday ? "A melhor opção" : "Primeira de " + dayLbl}</div>
-      <div class="nxTop"><span class="nxTime num">${fromMin(o0.dep)}</span><span class="nxIn">${inTxt}</span></div>
-      <div class="bestArr">${pstate.dir==="ida" ? `Chegas a ${destName(o0)} às <b class="num">${fromMin(o0.arr)}</b>` : `Sai de ${destName(o0)} · chegas às <b class="num">${fromMin(o0.arr)}</b>`} · ${durTxt(o0.arr-o0.dep)}</div>
-      <div class="legs">${legsHTML(o0)}</div>
+      <div class="bestK">${isToday ? "A melhor opção" : "Primeira do dia"}</div>
+      <div class="nxTop"><span class="nxTime num">${fromMin(o0.dep)}</span></div>
+      <div class="bestArr nxOne"><span class="chip">${o0.legs[0].line}</span> Sai ${fromTxt(o0.legs[0].stops[0])}${isToday?` <span class="nw">· <span class="inRed">${inTxt}</span></span>`:""}</div>
+      ${bestRest(o0)}
     </button>`;
   document.getElementById("bestBtn").onclick = ()=> openTrip(o0);
-  const rest = opts.slice(1);
-  document.getElementById("pCount").textContent = rest.length ? `${rest.length} ${isToday?"hoje":dayLbl}` : "";
-  list.innerHTML = rest.length ? rest.map((o,i)=>`<button class="opt" data-i="${i+1}">
-      <div class="mid"><div class="tt num">${fromMin(o.dep)}<span>→</span>${fromMin(o.arr)}</div><div class="legs">${legsHTML(o)}</div></div>
-      <div class="du">${durTxt(o.arr-o.dep)}<br><span style="color:var(--ink)">${pstate.dir==="ida"?"":"de "}${destName(o).replace("Porto (","").replace(")","")}</span></div></button>`).join("")
-    : `<div class="pNone"><div class="b">Não há mais opções ${isToday?"hoje":dayLbl}.</div></div>`;
-  list.querySelectorAll(".opt").forEach(x=> x.onclick=()=> openTrip(opts[+x.dataset.i]));
-  document.getElementById("pNote").innerHTML = pstate.dir==="volta"
+  document.getElementById("pCount").textContent = `${opts.length} ${isToday?"hoje":dayLbl}`;
+  list.innerHTML = pastToggle + (pstate.showPast ? pastHTML : "") + opts.map((o,i)=>optRow(o,i,false,i===0)).join("");
+  list.querySelectorAll(".opt:not(.pastOpt)").forEach(x=> x.onclick=()=> openTrip(opts[+x.dataset.i]));
+  bindPast(); bindToggle();
+  setPNote(dt);
+}
+function setPNote(dt){
+  document.getElementById("pNote").innerHTML = "<details><summary>ⓘ Como funciona</summary><div class=\"ndet\">" + (dt!=="du"
+    ? `<b>Nota</b> — Ao fim de semana só aparecem os autocarros entre <b style="color:var(--ink)">S. João da Madeira (CCT)</b> e o Porto: 1410 (Campanhã) e 2026 (Camélias).`
+    : pstate.dir==="volta"
     ? `<b>Nota</b> — Direto pela linha 1223 (Camélias), com troca em <b style="color:var(--ink)">S. João da Madeira (CCT)</b> (1410 desde Campanhã ou 2026 desde as Camélias, depois o 1215). As trocas têm pelo menos ${MIN_XFER} min de margem; abaixo de ${TIGHT} min aparece um aviso, porque um atraso por trânsito pode fazer perder a ligação.`
-    : `<b>Nota</b> — Direto pela linha 1223 ou com troca em <b style="color:var(--ink)">S. João da Madeira (CCT)</b>: o 1215 termina no terminal e o 1410 (Campanhã) ou o 2026 (Camélias) partem do mesmo terminal. As trocas têm pelo menos ${MIN_XFER} min de margem; abaixo de ${TIGHT} min aparece um aviso, porque um atraso por trânsito pode fazer perder a ligação. Alguns horários do 1215 em dias úteis são só em período escolar.`;
+    : `<b>Nota</b> — Direto pela linha 1223 ou com troca em <b style="color:var(--ink)">S. João da Madeira (CCT)</b>: o 1215 termina no terminal e o 1410 (Campanhã) ou o 2026 (Camélias) partem do mesmo terminal. As trocas têm pelo menos ${MIN_XFER} min de margem; abaixo de ${TIGHT} min aparece um aviso, porque um atraso por trânsito pode fazer perder a ligação. Alguns horários do 1215 em dias úteis são só em período escolar.`) + "</div></details>";
 }
 
 function openTrip(o){
   document.getElementById("sK").textContent = o.sjmOnly ? (pstate.dir==="ida"?"Só desde S. João da Madeira":"Só até S. João da Madeira") : o.xfer ? "Viagem com 1 troca" : "Viagem direta";
   document.getElementById("sT").innerHTML = `<span style="font-size:56px">${fromMin(o.dep)} <span style="color:var(--sub)">→</span> ${fromMin(o.arr)}</span>`;
-  document.getElementById("sS").textContent = `${pstate.dir==="ida"?(o.sjmOnly?"S. João da Madeira":"Vale de Cambra"):destName(o)} → ${pstate.dir==="ida"?destName(o):(o.sjmOnly?"S. João da Madeira":"Vale de Cambra")} · ${durTxt(o.arr-o.dep)}`;
+  document.getElementById("sS").textContent = `${pstate.dir==="ida"?((o.sjmOnly||o.wk)?"S. João da Madeira":"Vale de Cambra"):destName(o)} → ${pstate.dir==="ida"?destName(o):((o.sjmOnly||o.wk)?"S. João da Madeira":"Vale de Cambra")} · ${durTxt(o.arr-o.dep)}`;
   let html="";
   o.legs.forEach((L,li)=>{
     if(li===1){
       html += o.xfer.kind==="oaz"
         ? `<div class="xfer">Troca em <b>Praça José da Costa (OAZ)</b> — a mesma paragem onde sais.<br>Espera cerca de <b>${durTxt(o.xfer.wait)}</b>. O ${o.xfer.line} sai da EBS Soares de Basto às ${o.xfer.ebs} e passa na praça por volta das ${fromMin(o.xfer.pass)}.</div>`
-        : `<div class="xfer">Troca em <b>${o.xfer.at}</b> — o ${o.xfer.line} parte do mesmo terminal onde sais.<br>Espera <b>${durTxt(o.xfer.wait)}</b>.${o.xfer.wait<TIGHT?`<div class="tightBox"><b>Atenção:</b> a margem é pequena. Se o primeiro autocarro se atrasar por causa do trânsito, podes perder a ligação. Considera apanhar uma opção mais cedo.</div>`:""}</div>`;
+        : `<div class="xfer">Troca em <b>${o.xfer.at}</b> — o ${o.xfer.line} parte do mesmo terminal onde sais.<br>Espera <b>${durTxt(o.xfer.wait)}</b>.${o.xfer.wait<TIGHT?`<div class="tightBox"><b>Atenção:</b> a margem é pequena. Se o primeiro autocarro se atrasar por causa do trânsito, podes perder a ligação.${o.xfer.alt?` <b>Se perderes a ligação, há o ${o.xfer.alt.line} das ${fromMin(o.xfer.alt.dep)}</b> e chegas às ${fromMin(o.xfer.alt.arr)} (mais ${o.xfer.alt.arr-o.arr} min).`:""}</div>`:""}</div>`;
     }
     html += `<div class="legHead"><span class="chip">${L.line}</span>${L.stops[0].replace(" (CCT)","")} → ${L.stops.slice(-1)[0].replace(" (CCT)","")}</div>`;
     html += L.stops.map((n,i)=>`<div class="stop ${i===0||i===L.stops.length-1?"end":""}"><span class="n">${pad(i+1)}</span><span class="nm">${n}</span><span class="tm num">${L.est0&&i===0?'<span class="est">≈ </span>':''}${L.t[i]}</span></div>`).join("");
@@ -562,10 +925,10 @@ function openTrip(o){
 /* tabs */
 function setTab(v){
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.v===v));
-  document.getElementById("tabThumb").style.transform = `translateX(${v==="porto"?100:0}%)`;
+  window.scrollTo(0,0);
   document.getElementById("viewLinhas").hidden = v!=="linhas";
   document.getElementById("viewPorto").hidden = v!=="porto";
-  if(v==="porto") renderPorto();
+  if(v==="porto"){ pstate.day=today(); renderPorto(); }
 }
 document.querySelectorAll(".tab").forEach(t=> t.onclick=()=>setTab(t.dataset.v));
 setInterval(()=>{ if(!document.getElementById("viewPorto").hidden) renderPorto(); }, 30000);
@@ -574,5 +937,146 @@ function tick(){}
 tick(); renderAll();
 setInterval(()=>{ tick(); renderNext(); renderTimes(); }, 30000);
 </script>
+<!-- ===== D. João II + notas escolares ===== -->
+<style>
+.t.tag-dj:not(.nx):not(.past){background:#D5EFEC !important; color:#0F5F58;}
+.t.tag-esc:not(.nx):not(.past){background:#E8E0F8 !important; color:#4C2A93;}
+.t small{display:block; font-size:9px; font-weight:700; text-transform:uppercase;}
+.t.tag-djv:not(.nx):not(.past){background:#D5EFEC !important; color:#0F5F58;}
+.t.tag-zc:not(.nx):not(.past){background:#FCEBC9 !important; color:#6B3B00;}
+.t.tag-fei:not(.nx):not(.past){background:#DCE8F8 !important; color:#1F4E8C;}
+.tag-djv-txt{color:#0F766E;} .tag-zc-txt{color:#8A4B00;} .tag-fei-txt{color:#1F4E8C;}
+.tagKey{padding:14px 22px 0; font-size:12.5px; line-height:1.9;}
+.tagKey i{display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:8px;}
+.tagNote{flex-basis:100%; margin-top:6px; font-size:13px; font-weight:600;}
+.tag-dj-txt{color:#0F766E;} .tag-esc-txt{color:#5B34B0;}
+</style>
+<script>
+(function(){
+  const TAGS = {
+    dj:  {badge:"D. João II", color:"#0F766E", text:"Só até D. João II (Metro), não segue para Camélias"},
+    esc: {badge:"Escolar",    color:"#5B34B0", text:"Só em período escolar"},
+    djv: {badge:"D. João II", color:"#0F766E", text:"Parte de D. João II (Metro), não das Camélias"},
+    zc:  {badge:"Zona Com.",  color:"#B7791F", text:"Parte de D. João II e só vai até à Zona Comercial (Santa Maria da Feira)"},
+    fei: {badge:"Feirense",   color:"#2B6CB0", text:"Parte de D. João II e só vai até ao C. D. Feirense (Santa Maria da Feira), com paragem na Zona Comercial"}
+  };
+
+  /* 1215: marcar horários escolares */
+  const mark = (dir, times, tag) => DATA["1215"].dirs[dir].trips.du.forEach(t=>{ if(times.includes(t[0])) t.tag=tag; });
+  mark("ida",   ["16:00","17:00"], "esc");
+  mark("volta", ["07:15","16:00","18:30"], "esc");
+
+  /* 2026: partidas que terminam em D. João II (só dias úteis).
+     Ficam fora de DATA para não entrarem no "Como chegar". */
+  const DJ = [
+    "06:30 06:48 06:49 06:52 06:55 07:10", "06:40 06:58 06:59 07:02 07:05 07:25",
+    "06:50 07:06 07:07 07:08 07:10 07:30", "07:00 07:18 07:19 07:22 07:25 07:40",
+    "07:15 07:33 07:34 07:37 07:40 08:00", "07:45 08:03 08:04 08:07 08:10 08:30",
+    "08:00 08:18 08:19 08:22 08:25 08:45", "08:20 08:38 08:39 08:42 08:45 09:10",
+    "08:30 08:48 08:49 08:52 08:55 09:20", "15:00 15:18 15:19 15:22 15:25 15:45",
+    "15:45 16:03 16:04 16:07 16:10 16:30", "16:25 16:43 16:44 16:47 16:50 17:10",
+    "17:20 17:38 17:39 17:42 17:45 18:05", "17:30 17:48 17:55 17:56 18:00 18:25"
+  ].map(s=>{ const t=s.split(" "); t.tag="dj"; return t; });
+
+  const ida = DATA["2026"].dirs.ida;
+  const merged = ida.trips.du.concat(DJ).sort((a,b)=>toMin(a[0])-toMin(b[0]));
+  DATA["2026"].note = "Via A1. As partidas assinaladas não fazem o percurso completo entre S. João da Madeira e as Camélias. A linha não circula no Domingo de Páscoa, a 25 de dezembro e a 1 de janeiro.";
+
+  /* 2026 sentido Porto → S. João da Madeira: partidas que começam em D. João II.
+     Também ficam fora de DATA para não entrarem no "Como chegar". */
+  const volta = DATA["2026"].dirs.volta;
+  const KIND = {
+    djv: {stops:volta.stops.slice(1),   to:"S. João da Madeira"},
+    fei: {stops:volta.stops.slice(1,5), to:"C. D. Feirense"},
+    zc:  {stops:volta.stops.slice(1,3), to:"Zona Comercial"}
+  };
+  const mk = (tag, list) => list.map(x=>{ const t=x.split(" "); t.tag=tag; t.stops=KIND[tag].stops; t.label="D. João II (Metro) → "+KIND[tag].to; return t; });
+  const WK = ["10:30 10:50", "19:15 19:35"]; // sábados, domingos e feriados
+  const VOLTA_DJ = {
+    du: [].concat(
+      mk("djv", [
+        "07:10 07:30 07:35 07:36 07:50", "07:40 08:00 08:06 08:07 08:20", "07:45 08:05 08:11 08:12 08:30",
+        "08:15 08:35 08:41 08:42 09:00", "08:30 08:50 08:56 08:57 09:15", "08:45 09:05 09:11 09:12 09:30",
+        "08:50 09:10 09:16 09:17 09:35", "09:15 09:35 09:41 09:42 10:00", "09:30 09:50 09:56 09:57 10:15",
+        "15:50 16:13 16:16 16:17 16:35", "16:40 17:00 17:06 17:07 17:30", "18:15 18:35 18:41 18:42 19:00",
+        "18:30 18:50 18:56 18:57 19:15", "18:50 19:10 19:16 19:17 19:35"]),
+      mk("fei", [
+        "07:15 07:32 07:35 07:40", "08:15 08:35 08:41 08:42", "13:30 13:50 13:56 13:57",
+        "14:30 14:50 14:56 14:57", "17:30 17:50 17:56 17:57", "18:30 18:50 18:56 18:57"]),
+      mk("zc", [
+        "06:15 06:35", "07:20 07:40", "07:25 07:45", "08:20 08:40", "10:30 10:50", "16:00 16:20",
+        "17:00 17:20", "17:15 17:35", "18:00 18:20", "18:05 18:25", "19:15 19:35"])),
+    sab: mk("zc", WK), dom: mk("zc", WK)
+  };
+  const byDep = (a,b)=>toMin(a[0])-toMin(b[0]);
+  const voltaAll = {};
+  Object.keys(VOLTA_DJ).forEach(d=>{ voltaAll[d] = volta.trips[d].concat(VOLTA_DJ[d]).sort(byDep); });
+
+  function withDJ(fn){
+    const keep = ida.trips.du, keepV = volta.trips;
+    ida.trips.du = merged; volta.trips = voltaAll;
+    try { fn(); } finally { ida.trips.du = keep; volta.trips = keepV; }
+  }
+
+  const _times = renderTimes;
+  renderTimes = function(){ withDJ(()=>{
+    _times();
+    const dir = DATA[state.line].dirs[state.dir], trips = dir.trips[state.day] || [];
+    const used = new Set();
+    document.querySelectorAll("#content [data-i]").forEach(b=>{
+      const tag = trips[+b.dataset.i].tag; if(!tag) return;
+      used.add(tag); b.classList.add("tag-"+tag);
+      b.insertAdjacentHTML("beforeend", `<small>${TAGS[tag].badge}</small>`);
+    });
+    const grid = document.querySelector("#content .grid");
+    if(grid && used.size) grid.insertAdjacentHTML("beforebegin",
+      `<div class="tagKey">${[...used].map(k=>`<div><i style="background:${TAGS[k].color}"></i>${TAGS[k].text}</div>`).join("")}</div>`);
+  }); };
+
+  const _next = renderNext;
+  renderNext = function(){ withDJ(()=>{
+    _next();
+    const trips = DATA[state.line].dirs[state.dir].trips[today()] || [];
+    const t = trips.find(x=>toMin(x[0])>=nowMin());
+    const line = document.querySelector("#nx .nxOne");
+    if(t && t.tag && line) line.insertAdjacentHTML("afterend", `<div class="tagNote tag-${t.tag}-txt">${TAGS[t.tag].text}</div>`);
+  }); };
+
+  const _lines = renderLines;
+  renderLines = function(){
+    _lines();
+    const route = document.getElementById("route");
+    if(route && state.line==="2026" && state.dir==="ida")
+      route.insertAdjacentHTML("beforeend", `<div class="tagNote tag-dj-txt">Inclui partidas só até D. João II (Metro)</div>`);
+    if(route && state.line==="2026" && state.dir==="volta")
+      route.insertAdjacentHTML("beforeend", `<div class="tagNote tag-djv-txt">Inclui partidas de D. João II (Metro), algumas só até Santa Maria da Feira</div>`);
+  };
+
+  const _stops = openStops;
+  openStops = function(dirData, trip){
+    if(trip.tag==="dj") dirData = {label:"S. João da Madeira → D. João II (Metro)", stops:dirData.stops.slice(0,6)};
+    if(trip.stops) dirData = {label:trip.label, stops:trip.stops};
+    _stops(dirData, trip);
+    if(trip.tag) document.getElementById("sS").insertAdjacentHTML("beforeend", `<div class="tagNote tag-${trip.tag}-txt">${TAGS[trip.tag].text}</div>`);
+  };
+
+  /* "Como chegar": avisar quando a viagem usa um horário escolar */
+  const notes = o => o.legs.filter(L=>L.t.tag).map(L=>
+    `<div class="tagNote tag-${L.t.tag}-txt">O ${L.line} das ${L.t[0]}: ${TAGS[L.t.tag].text.toLowerCase()}</div>`).join("");
+  const _legs = legsHTML;
+  legsHTML = function(o, withTimes, past){ return _legs(o, withTimes, past) + (past ? "" : notes(o)); };
+  const _best = bestRest;
+  bestRest = function(o){ return _best(o) + notes(o); };
+  const _trip = openTrip;
+  openTrip = function(o){
+    _trip(o);
+    document.getElementById("sS").insertAdjacentHTML("beforeend", notes(o));
+  };
+
+  renderAll();
+})();
+</script>
 </body>
 </html>
+
+
